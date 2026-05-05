@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurevoir — Partir, c'est tout un art.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE7D9;
+    --ink: #1A1714;
+    --ink-soft: #3D3630;
+    --rose: #C94B72;
+    --rose-light: #F0D5DF;
+    --rose-pale: #FAF0F4;
+    --gold: #9A7B4F;
+    --muted: #8A8078;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    mix-blend-mode: multiply;
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo em { color: var(--rose); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 3rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(64px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 300;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--rose);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.4s;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    background: var(--cream-dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, var(--rose-light) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+
+  .broken-heart-svg {
+    width: 280px;
+    opacity: 0.15;
+  }
+
+  .hero-stat {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    text-align: right;
+  }
+
+  .hero-stat-num {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--rose);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-line {
+    position: absolute;
+    bottom: 0;
+    left: 5rem;
+    width: 1px;
+    height: 80px;
+    background: var(--rose);
+    opacity: 0;
+    animation: growLine 0.8s ease forwards 1.2s;
+  }
+
+  /* SECTION GENERIC */
+  section { position: relative; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MANIFESTE */
+  .manifeste {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: center;
+    border-top: 1px solid rgba(26,23,20,0.1);
+  }
+
+  .manifeste-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .manifeste-text {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .manifeste-text em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .manifeste-sub {
+    margin-top: 2rem;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 540px;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 6rem 5rem;
+    background: var(--ink);
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .services-title {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .services-title em { font-style: italic; color: var(--rose); }
+
+  .services-count {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .service-item {
+    background: var(--ink);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--rose);
+    transition: width 0.4s ease;
+  }
+
+  .service-item:hover { background: #221D1A; }
+  .service-item:hover::after { width: 100%; }
+
+  .service-item.featured {
+    grid-column: span 2;
+    background: var(--rose);
+  }
+
+  .service-item.featured:hover { background: #B03D63; }
+  .service-item.featured::after { background: var(--cream); }
+
+  .service-num {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .service-item.featured .service-num { color: rgba(255,255,255,0.6); }
+
+  .service-name {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .service-item.featured .service-name { font-size: 34px; }
+
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+
+  .service-item.featured .service-desc { color: rgba(255,255,255,0.85); font-size: 15px; }
+
+  .service-price {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .service-item.featured .service-price { color: var(--cream); font-size: 36px; }
+
+  .service-price-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .service-item.featured .service-price-label { color: rgba(255,255,255,0.6); }
+
+  .featured-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+
+  .vengeance-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .vengeance-tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 12px;
+  }
+
+  /* COMMENT ÇA MARCHE */
+  .process {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .process-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 8rem;
+  }
+
+  .process-title em { font-style: italic; color: var(--rose); }
+
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .process-step {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(26,23,20,0.1);
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: padding-left 0.3s;
+  }
+
+  .process-step:hover { padding-left: 0.5rem; }
+
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--rose-light);
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .step-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* TEMOIGNAGES */
+  .testimonials {
+    padding: 8rem 5rem;
+    background: var(--rose-pale);
+    border-top: 1px solid rgba(201,75,114,0.1);
+    border-bottom: 1px solid rgba(201,75,114,0.1);
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .testimonials-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+
+  .testimonials-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 300;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: white;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: var(--font-serif);
+    font-size: 80px;
+    color: var(--rose-light);
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  .testimonial-detail {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 8rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .faq-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 300;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .faq-title em { font-style: italic; color: var(--rose); }
+
+  .faq-item {
+    border-top: 1px solid rgba(26,23,20,0.12);
+    overflow: hidden;
+  }
+
+  .faq-item:last-child { border-bottom: 1px solid rgba(26,23,20,0.12); }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    cursor: none;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--rose); }
+
+  .faq-icon {
+    font-size: 22px;
+    color: var(--rose);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 200px; }
+
+  .faq-answer-inner {
+    padding: 0 0 1.75rem;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    padding: 10rem 5rem;
+    background: var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'Au\00revoir';
+    font-family: var(--font-serif);
+    font-size: 30vw;
+    font-weight: 300;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    font-style: italic;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 2rem;
+  }
+
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .cta-title em { font-style: italic; color: var(--rose); }
+
+  .cta-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+
+  .cta-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .cta-form input::placeholder { color: rgba(245,240,232,0.3); }
+  .cta-form input:focus { border-color: var(--rose); }
+
+  .cta-form button {
+    padding: 1rem 2rem;
+    background: var(--rose);
+    border: none;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s;
+  }
+
+  .cta-form button:hover { background: #B03D63; }
+
+  .cta-note {
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5rem;
+    background: #110E0C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .footer-logo em { font-style: italic; color: var(--rose); opacity: 0.6; }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.25);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--rose); }
+
+  .footer-copy {
+    font-size: 10px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes growLine {
+    from { height: 0; opacity: 0; }
+    to { height: 80px; opacity: 1; }
+  }
+
+  /* DECORATIVE LINE */
+  .section-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-line::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--rose);
+  }
+
+  .section-line-text {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  /* FLOATING PETAL */
+  .petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .petal {
+    position: absolute;
+    width: 6px; height: 10px;
+    background: var(--rose);
+    border-radius: 50% 0 50% 0;
+    opacity: 0.08;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-20px) rotate(0deg); opacity: 0.08; }
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Au<em>revoir</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Nos services</a></li>
+    <li><a href="#process">Comment ça marche</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Commencer</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Le premier service de rupture en France</p>
+    <h1 class="hero-title">Partir<br>avec<br><em>élégance.</em></h1>
+    <p class="hero-tagline">"Partir, c'est tout un art."</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Découvrir nos services</a>
+      <a href="#process" class="btn-ghost">Comment ça marche</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="petals" id="petals"></div>
+      <svg class="broken-heart-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 160 L20 80 C0 55 10 20 40 15 C60 12 80 30 100 55 L100 160Z" fill="#C94B72"/>
+        <path d="M100 160 L180 80 C200 55 190 20 160 15 C140 12 120 30 100 55 L100 160Z" fill="#C94B72" opacity="0.6"/>
+        <path d="M95 55 L85 90 L105 90 L95 130 L115 85 L97 85 L110 55 Z" fill="white" opacity="0.4"/>
+      </svg>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4 200+</div>
+        <div class="hero-stat-label">ruptures accompagnées</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="manifeste-label reveal">Notre philosophie</div>
+  <div>
+    <p class="manifeste-text reveal">
+      Mettre fin à une relation, c'est l'un des actes les plus <em>courageux</em> — et les plus difficiles — de la vie.
+      Pourtant, personne ne vous apprend à le faire bien.
+    </p>
+    <p class="manifeste-sub reveal">
+      Chez Aurevoir, nous croyons que chaque fin mérite autant de soin que chaque début. Nos experts — rédacteurs, psychologues, coachs — vous accompagnent pour que votre rupture se passe avec dignité, clarté, et parfois un soupçon de vengeance très bien dosée.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <h2 class="services-title">Nos<br><em>services</em></h2>
+    <span class="services-count">07 prestations</span>
+  </div>
+
+  <div class="services-grid">
+    <!-- Featured: vengeance -->
+    <div class="service-item featured reveal">
+      <div>
+        <span class="featured-badge">⚡ Exclusif — Pack vengeance</span>
+        <p class="service-num">01</p>
+        <h3 class="service-name">La Trahison<br>Révélée</h3>
+        <p class="service-desc">Pour ceux qui ont été trompés. Nous gérons tout : confrontation, preuves, révélation. Sortez la tête haute — et avec un peu de feu.</p>
+        <div class="vengeance-items">
+          <span class="vengeance-tag">Script de confrontation</span>
+          <span class="vengeance-tag">Envoi anonyme de preuves</span>
+          <span class="vengeance-tag">Email à l'entourage</span>
+          <span class="vengeance-tag">Mise en scène dramatique</span>
+          <span class="vengeance-tag">Soutien 48h post-rupture</span>
+        </div>
+      </div>
+      <div>
+        <div class="service-price">199 €</div>
+        <div class="service-price-label">pack complet</div>
+      </div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">02</p>
+      <h3 class="service-name">Le Message</h3>
+      <p class="service-desc">Rédaction sur-mesure de votre message de rupture — SMS, lettre ou vocal. Ton au choix : doux, ferme ou cinglant.</p>
+      <div class="service-price">29 €</div>
+      <div class="service-price-label">/ message</div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">03</p>
+      <h3 class="service-name">L'Accompagnement Psy</h3>
+      <p class="service-desc">3 séances avec un psychologue partenaire pour traverser la rupture avec sérénité et clarté.</p>
+      <div class="service-price">149 €</div>
+      <div class="service-price-label">/ pack 3 séances</div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">04</p>
+      <h3 class="service-name">Le Ghost Pro</h3>
+      <p class="service-desc">Nous gérons vos relances à votre place. Réponses progressivement distantes, silence propre. Zéro drama.</p>
+      <div class="service-price">49 €</div>
+      <div class="service-price-label">/ mois</div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">05</p>
+      <h3 class="service-name">La Rupture Spectacle</h3>
+      <p class="service-desc">Un comédien professionnel annonce la rupture à votre place, dans le lieu de votre choix. Mémorable, garanti.</p>
+      <div class="service-price">299 €</div>
+      <div class="service-price-label">/ prestation</div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">06</p>
+      <h3 class="service-name">Le Nettoyage Numérique</h3>
+      <p class="service-desc">Suppression de photos communes, blocage sur tous les réseaux, résiliation des abonnements partagés.</p>
+      <div class="service-price">39 €</div>
+      <div class="service-price-label">/ service</div>
+    </div>
+
+    <div class="service-item reveal">
+      <p class="service-num">07</p>
+      <h3 class="service-name">Le Pack Nouveau Départ</h3>
+      <p class="service-desc">Message + accompagnement psy + coaching image & réseaux. L'offre tout-en-un pour repartir magnifiquement.</p>
+      <div class="service-price">249 €</div>
+      <div class="service-price-label">/ pack complet</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div>
+    <div class="section-line reveal">
+      <span class="section-line-text">Comment ça marche</span>
+    </div>
+    <h2 class="process-title reveal">Simple.<br>Discret.<br><em>Efficace.</em></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <span class="step-num">01</span>
+      <div>
+        <h3 class="step-title">Choisissez votre service</h3>
+        <p class="step-desc">Parcourez nos prestations et sélectionnez celle qui correspond à votre situation. Chaque cas est unique — nos experts s'adaptent.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">02</span>
+      <div>
+        <h3 class="step-title">Parlez-nous de votre relation</h3>
+        <p class="step-desc">Un formulaire confidentiel et un entretien de 15 minutes suffisent. Nous avons besoin de comprendre pour vous servir au mieux.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">03</span>
+      <div>
+        <h3 class="step-title">Nous préparons tout</h3>
+        <p class="step-desc">Sous 24 à 48h, votre message est rédigé, votre dossier monté, votre stratégie de rupture conçue sur-mesure.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">04</span>
+      <div>
+        <h3 class="step-title">Vous validez, nous exécutons</h3>
+        <p class="step-desc">Vous avez le dernier mot. À votre signal, nous agissons — ou nous vous accompagnons pendant que vous agissez.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">05</span>
+      <div>
+        <h3 class="step-title">Le suivi post-rupture</h3>
+        <p class="step-desc">Ce n'est pas fini quand c'est fini. Nous restons disponibles pour gérer les retours, les tentatives de réconciliation, et votre reconstruction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section class="testimonials" id="temoignages">
+  <div class="testimonials-header">
+    <p class="testimonials-label">Témoignages</p>
+    <h2 class="testimonials-title">Ils sont partis.<br>Ils ne le regrettent pas.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Le message qu'ils ont rédigé était exactement ce que je voulais dire mais n'arrivais pas à formuler. Clair, ferme, sans cruauté. Mon ex a respecté ma décision.</p>
+      <p class="testimonial-author">Camille D.</p>
+      <p class="testimonial-detail">Service : Le Message · Paris</p>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Le Pack Vengeance a été cathartique. Voir les preuves envoyées de façon impeccable, sans que je sois impliquée directement… c'était exactement ce dont j'avais besoin.</p>
+      <p class="testimonial-author">Anaïs R.</p>
+      <p class="testimonial-detail">Service : La Trahison Révélée · Lyon</p>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Je n'aurais jamais pu gérer les relances seul. Le Ghost Pro m'a retiré un poids énorme. En 3 semaines, le silence était total. Incroyable.</p>
+      <p class="testimonial-author">Thomas L.</p>
+      <p class="testimonial-detail">Service : Le Ghost Pro · Bordeaux</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2 class="faq-title reveal">Questions <em>fréquentes</em></h2>
+
+  <div class="faq-item reveal">
+    <button class="faq-question">
+      Est-ce que vous contactez mon partenaire à ma place ?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p class="faq-answer-inner">Oui, selon la prestation choisie. Pour "Le Message", nous rédigeons le contenu que vous envoyez vous-même. Pour "La Rupture Spectacle" ou certaines options du Pack Vengeance, nous pouvons intervenir directement — toujours avec votre accord explicite.</p>
+    </div>
+  </div>
+
+  <div class="faq-item reveal">
+    <button class="faq-question">
+      Mes données sont-elles confidentielles ?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p class="faq-answer-inner">Absolument. Toutes vos informations sont chiffrées et supprimées 30 jours après la fin de la prestation. Nous ne partageons aucune donnée avec des tiers. La discrétion est au cœur de notre service.</p>
+    </div>
+  </div>
+
+  <div class="faq-item reveal">
+    <button class="faq-question">
+      Et si mon ex essaie de reprendre contact ?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p class="faq-answer-inner">Notre service "Le Ghost Pro" est fait pour ça. Nous gérons les relances de façon progressive et psychologiquement calibrée pour que votre ex comprenne, sans douleur excessive, que c'est terminé. Durée moyenne : 3 à 6 semaines.</p>
+    </div>
+  </div>
+
+  <div class="faq-item reveal">
+    <button class="faq-question">
+      Le Pack Vengeance est-il légal ?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p class="faq-answer-inner">Oui, entièrement. Nous n'aidons jamais à harceler, diffamer ou nuire illégalement. Nos actions se limitent à la révélation de faits avérés à des tiers légitimement concernés (famille proche, amis communs), toujours dans le cadre légal français.</p>
+    </div>
+  </div>
+
+  <div class="faq-item reveal">
+    <button class="faq-question">
+      Combien de temps prend une prestation ?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p class="faq-answer-inner">Pour un message simple : 24h. Pour un pack complet : 48 à 72h. Pour la Rupture Spectacle : nous planifions ensemble la date selon vos disponibilités, généralement sous une semaine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contact">
+  <p class="cta-label reveal">Prêt(e) à tourner la page ?</p>
+  <h2 class="cta-title reveal">Il est temps de<br>dire <em>aurevoir.</em></h2>
+  <div class="cta-form reveal">
+    <input type="email" placeholder="Votre adresse email">
+    <button type="button">Commencer</button>
+  </div>
+  <p class="cta-note reveal">Entretien confidentiel · Réponse sous 2h · Sans engagement</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Au<em>revoir</em></span>
+  <ul class="footer-links">
+    <li><a href="#">Mentions légales</a></li>
+    <li><a href="#">Confidentialité</a></li>
+    <li><a href="#">CGV</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Aurevoir.fr — Tous droits réservés</span>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '48px';
+      ring.style.height = '48px';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '8px';
+      cursor.style.height = '8px';
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // Petals
+  const petalsContainer = document.getElementById('petals');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    petalsContainer.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
